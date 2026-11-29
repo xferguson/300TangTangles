@@ -1,6 +1,6 @@
 # Hokkien (Taiwanese) audio & speech: research report
 
-Task: T42 · Researched 2026-11-22 · Feeds: T43
+Task: T42 · Researched 2026-11-22 · Feeds: T43 (deferred 2026-11-29, see [`hokkien-deferral.md`](hokkien-deferral.md))
 
 ## TL;DR
 
