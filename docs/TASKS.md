@@ -233,8 +233,8 @@ Unblocks: —
 Goal: implement the path T42 recommended as a clip generator (and a `ClipProvider` for T40's `AudioProvider` interface, since browsers have no Hokkien voice), generating both reading layers into `public/audio/nan-lit/<poem>/` (文讀) and `public/audio/nan-col/<poem>/` (白讀). If T42 recommends deferral, record that decision and keep the UI "coming soon" state.
 Done when: clips are committed or the deferral is documented.
 
-Status: todo
-Branch: —
+Status: in-progress
+Branch: task/T43-hokkien-deferral
 PR: —
 
 ### T44 · Speech-input wrapper

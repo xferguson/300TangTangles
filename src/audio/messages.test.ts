@@ -18,6 +18,12 @@ describe('capabilityMessage', () => {
     );
     expect(capabilityMessage({ status: 'no-voice' }, 'nan')).toMatch(/Hokkien/);
   });
+  it('says Hokkien audio is coming soon, never that the device lacks a voice', () => {
+    expect(capabilityMessage({ status: 'no-voice' }, 'nan')).toBe('Hokkien audio is coming soon.');
+    expect(capabilityMessage({ status: 'unsupported' }, 'nan')).toBe(
+      'Hokkien audio is coming soon.',
+    );
+  });
   it('explains unsupported browsers', () => {
     expect(capabilityMessage({ status: 'unsupported' }, 'yue')).toMatch(/does not support speech/);
   });
