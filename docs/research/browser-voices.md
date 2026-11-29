@@ -64,3 +64,7 @@ Not assessed: this needs a person listening on real devices. The expected failur
 
 - (Resolved in T62: `AudioCheckPage` and its dev route were deleted.)
 - A human with a Cantonese-capable device should fill in a "voices found / how it sounded" table here.
+
+## Update 2026-11-29: owner listening check
+
+The owner listened to Mandarin and Cantonese in the app and reported that both sound fine. Devices, browsers and voices were not recorded, so the matrix above is still unverified. See [`audio-decision.md`](audio-decision.md).
