@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 
 import { lineText } from '../core/poem';
 import {
+  DEFAULT_SETTINGS,
   emptyLineMastery,
   type Exercise,
   type ExerciseResult,
@@ -11,6 +12,7 @@ import { setStatus } from '../lexicon/lexicon';
 import { MAX_ATTEMPTS } from '../tangle/board';
 import { parseExerciseId } from './ids';
 import { nextExercise } from './next';
+import { recordReview } from './review';
 import { NOW, allKnown, mastered, poem, progressOf, stateOf } from './testkit';
 
 const lines = (f: (i: number) => Partial<LineMastery>) =>
@@ -286,6 +288,34 @@ describe('Tangle and final recitation', () => {
   it('returns null when the poem is mastered and no review is due', () => {
     const progress = { ...done(() => true), seals: ['zhuangyuan' as const] };
     expect(nextExercise(stateOf({ lexicon: allKnown(), progress }))).toBeNull();
+  });
+});
+
+describe('speaking practice off', () => {
+  const settings = { ...DEFAULT_SETTINGS, speechPractice: false };
+
+  it('skips line recitation and goes on to the Tangle', () => {
+    const progress = progressOf(poem.lines.map(() => mastered({ recitation: 0 })));
+    const ex = nextExercise(stateOf({ lexicon: allKnown(), progress, settings }));
+    expect(ex?.kind).toBe('tangle-row');
+  });
+
+  it('offers no whole-poem recitation once the Tangle is cleared', () => {
+    const progress = progressOf(
+      poem.lines.map(() => mastered({ recitation: 0, tangleCleared: true })),
+    );
+    expect(nextExercise(stateOf({ lexicon: allKnown(), progress, settings }))).toBeNull();
+  });
+
+  it('offers no recitation review after 狀元, even when one is due', () => {
+    const progress = progressOf(
+      poem.lines.map(() => mastered({ tangleCleared: true })),
+      ['zhuangyuan'],
+    );
+    const lexicon = recordReview(allKnown(), poem.id, 'good', new Date(NOW));
+    const later = '2030-01-01T00:00:00.000Z';
+    expect(nextExercise(stateOf({ lexicon, progress, now: later }))?.kind).toBe('recite');
+    expect(nextExercise(stateOf({ lexicon, progress, now: later, settings }))).toBeNull();
   });
 });
 

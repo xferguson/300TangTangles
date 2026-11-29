@@ -22,6 +22,19 @@ describe('SettingsScreen', () => {
     expect(localStorage.getItem('tt-settings')).toContain('simp');
   });
 
+  it('turns speaking practice off and back on', async () => {
+    const user = userEvent.setup();
+    render(<SettingsScreen />);
+    expect(screen.getByRole('radio', { name: /Speak aloud/ })).toBeChecked();
+    await user.click(screen.getByRole('radio', { name: /Skip for now/ }));
+    expect(getSettings().speechPractice).toBe(false);
+    expect(JSON.parse(localStorage.getItem('tt-settings') ?? '{}')).toMatchObject({
+      speechPractice: false,
+    });
+    await user.click(screen.getByRole('radio', { name: /Speak aloud/ }));
+    expect(getSettings().speechPractice).toBe(true);
+  });
+
   it('reflects stored settings and applies the theme', async () => {
     setSettings({ mandarinRomanization: 'pinyin' });
     const user = userEvent.setup();

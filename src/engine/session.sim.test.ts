@@ -36,6 +36,32 @@ function simulate(start: EngineState, learner: Learner, maxSteps = 600): Run {
 const rank = (s: EngineState) => computeRank(s.poem, s.lexicon, s.progress);
 const kinds = (r: Run) => new Set(r.exercises.map((e) => e.kind));
 
+describe('speaking practice off', () => {
+  const settings = { ...stateOf().settings, speechPractice: false };
+  const run = simulate(stateOf({ settings }), PERFECT);
+
+  it('never asks the learner to speak, and stops at 探花 with the Tangle cleared', () => {
+    expect(run.ended).toBe(true);
+    expect(kinds(run).has('recite')).toBe(false);
+    expect(rank(run.state)).toBe('tanhua');
+    expect(run.state.progress.seals).toEqual(['xiucai', 'juren', 'jinshi', 'tanhua']);
+    expect(run.state.progress.lines.every((l) => l.tangleCleared)).toBe(true);
+  });
+
+  it('turning it back on brings the recitations back without losing seals', () => {
+    const back = simulate({ ...run.state, settings: stateOf().settings, history: [] }, PERFECT);
+    expect(kinds(back).has('recite')).toBe(true);
+    expect(rank(back.state)).toBe('zhuangyuan');
+    expect(back.state.progress.seals).toEqual([
+      'xiucai',
+      'juren',
+      'jinshi',
+      'tanhua',
+      'zhuangyuan',
+    ]);
+  });
+});
+
 describe('(a) a perfect learner reaches 狀元', () => {
   const run = simulate(stateOf(), PERFECT);
 
