@@ -13,8 +13,8 @@ export interface ClipEntry extends ClipKey {
 }
 
 /**
- * Which recorded clips exist. No manifest is generated yet (T43 / T45 may add one), so the app
- * runs on `EMPTY_MANIFEST`; the clip-first path is exercised by tests only until clips ship.
+ * Which recorded clips exist. No manifest is generated yet (T43 was deferred, T45 decided against clips for
+ * Mandarin and Cantonese), so the app runs on `EMPTY_MANIFEST` via `APP_MANIFEST`; the clip-first path is exercised by tests only until clips ship.
  */
 export interface ClipManifest {
   readonly size: number;

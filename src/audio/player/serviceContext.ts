@@ -2,7 +2,8 @@ import { createContext, useContext, useEffect, useState } from 'react';
 
 import type { Settings } from '../../core/types';
 import { BrowserSpeechProvider } from '../browser';
-import { createHtmlClipPlayer, EMPTY_MANIFEST } from './clips';
+import { APP_MANIFEST } from './appManifest';
+import { createHtmlClipPlayer } from './clips';
 import { selectProvider } from './provider';
 import { createAudioService } from './service';
 import type { AudioService } from './service';
@@ -11,7 +12,7 @@ import type { AudioService } from './service';
 export function createDefaultAudioService(): AudioService {
   const provider = selectProvider({
     browser: new BrowserSpeechProvider(),
-    manifest: EMPTY_MANIFEST,
+    manifest: APP_MANIFEST,
     clips: createHtmlClipPlayer(),
   });
   return createAudioService({ provider });

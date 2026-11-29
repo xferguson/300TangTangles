@@ -5,6 +5,7 @@ import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { getSettings, resetSettings, setSettings } from '../../settings/settings';
 import { loadLexicon } from '../../lexicon/persistence';
+import { createClipManifest } from '../../audio/player/clips';
 import { SettingsScreen } from './SettingsScreen';
 
 beforeEach(async () => {
@@ -36,6 +37,22 @@ describe('SettingsScreen', () => {
     expect(screen.getByRole('radio', { name: /Mandarin/ })).toBeEnabled();
     expect(screen.getByRole('radio', { name: /Cantonese/ })).toBeDisabled();
     expect(screen.getByRole('radio', { name: /Hokkien/ })).toBeDisabled();
+  });
+
+  it('labels Hokkien as coming soon while no Hokkien audio exists', () => {
+    render(<SettingsScreen voices={[]} />);
+    expect(screen.getByRole('radio', { name: /Hokkien.*coming soon/i })).toBeDisabled();
+    expect(screen.queryByRole('radio', { name: /Cantonese.*coming soon/i })).toBeNull();
+  });
+
+  it('enables Hokkien once clips for it exist, with no coming-soon label', () => {
+    const manifest = createClipManifest([
+      { text: '床前明月光', lang: 'nan', rate: 'normal', url: 'audio/nan/jingyesi-1.mp3' },
+    ]);
+    render(<SettingsScreen voices={[]} manifest={manifest} />);
+    const radio = screen.getByRole('radio', { name: /Hokkien/ });
+    expect(radio).toBeEnabled();
+    expect(radio).not.toHaveAccessibleName(/coming soon/i);
   });
 
   it('enables Cantonese when a zh-HK voice exists', () => {

@@ -13,6 +13,8 @@ const LANGUAGE_NAME: Record<AudioLanguage, string> = {
  * (a Cantonese poem must not be read in Mandarin without the learner knowing).
  */
 export function capabilityMessage(cap: AudioCapability, lang: AudioLanguage): string | null {
+  // Hokkien has no browser voice and no clips yet (T43 deferral), so it is never the device's fault.
+  if (lang === 'nan' && cap.status !== 'ready') return 'Hokkien audio is coming soon.';
   switch (cap.status) {
     case 'ready':
       return null;

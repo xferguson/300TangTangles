@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 
 import { selectVoice, type VoiceInfo } from '../../audio';
+import { APP_MANIFEST } from '../../audio/player/appManifest';
+import type { ClipManifest } from '../../audio/player/clips';
 import type { AudioLanguage, Settings } from '../../core';
 import { loadLexicon, mergeLexicons, saveLexicon } from '../../lexicon/persistence';
 import { createBackup, parseBackup } from '../../settings/backup';
@@ -83,15 +85,18 @@ type Notice = { kind: 'ok' | 'error'; text: string } | null;
 export interface SettingsScreenProps {
   /** Override the device's voices (tests). */
   voices?: readonly VoiceInfo[];
+  /** Recorded clips that exist. A language with clips is available even without a device voice. */
+  manifest?: ClipManifest;
 }
 
-export function SettingsScreen({ voices }: SettingsScreenProps) {
+export function SettingsScreen({ voices, manifest = APP_MANIFEST }: SettingsScreenProps) {
   const [settings, update] = useSettings();
   const available = useBrowserVoices(voices);
   const [notice, setNotice] = useState<Notice>(null);
   const fileRef = useRef<HTMLInputElement>(null);
 
-  const has = (lang: AudioLanguage) => selectVoice(available, lang) !== null;
+  const has = (lang: AudioLanguage) =>
+    selectVoice(available, lang) !== null || manifest.hasLanguage(lang);
   const set =
     <K extends keyof Settings>(key: K) =>
     (v: Settings[K]) =>
@@ -179,9 +184,14 @@ export function SettingsScreen({ voices }: SettingsScreenProps) {
         options={[
           { value: 'cmn', label: 'Mandarin', hint: '國語' },
           { value: 'yue', label: 'Cantonese', hint: '粵語', disabled: !has('yue') },
-          { value: 'nan', label: 'Hokkien', hint: '臺語', disabled: !has('nan') },
+          {
+            value: 'nan',
+            label: 'Hokkien',
+            hint: has('nan') ? '臺語' : '臺語 · coming soon',
+            disabled: !has('nan'),
+          },
         ]}
-        note="Languages without an installed voice on this device are unavailable."
+        note="Mandarin and Cantonese need a voice installed on this device. Hokkien audio is coming soon."
       />
       <Choice
         legend="Hokkien reading layer"

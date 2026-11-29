@@ -233,8 +233,8 @@ Unblocks: —
 Goal: implement the path T42 recommended as a clip generator (and a `ClipProvider` for T40's `AudioProvider` interface, since browsers have no Hokkien voice), generating both reading layers into `public/audio/nan-lit/<poem>/` (文讀) and `public/audio/nan-col/<poem>/` (白讀). If T42 recommends deferral, record that decision and keep the UI "coming soon" state.
 Done when: clips are committed or the deferral is documented.
 
-Status: todo
-Branch: —
+Status: done
+Branch: task/T43-hokkien-deferral
 PR: —
 
 ### T44 · Speech-input wrapper
@@ -258,6 +258,17 @@ Done when: a short decision note is committed. If clips are warranted, a follow-
 Status: done
 Branch: task/T45-audio-decision
 PR: #38
+
+### T69 · Audio: Hokkien clips (resume)
+Lane: D · Approval: none · Size: M
+Depends on: T43
+Unblocks: —
+Goal: resume Hokkien audio per `docs/research/hokkien-deferral.md`: choose a route (free model on a GPU machine, commercial engine with a key, written permission from 意傳, or a human speaker), bake off on 《靜夜思》 with 文讀 Tâi-lô input, generate clips for both layers into `public/audio/nan-lit/` and `public/audio/nan-col/`, and build the manifest in `src/audio/player/appManifest.ts`. The app then switches Hokkien from "coming soon" to available.
+Done when: clips and manifest are committed with licence/attribution recorded, the Settings Hokkien option is enabled by the manifest, and tests cover the generator (fake vendor) and manifest lookup. State plainly if no native speaker reviewed the audio.
+
+Status: blocked (needs a GPU machine, an engine key or permission, or a speaker; owner's call)
+Branch: —
+PR: —
 
 ## Lane E · Screens & integration
 
