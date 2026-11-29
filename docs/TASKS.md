@@ -255,9 +255,9 @@ Unblocks: —
 Goal: decision task. Using the T41 findings, decide whether browser voices are good enough, or whether to add pre-generated clips behind the same `AudioProvider` (a `ClipProvider` reading `public/audio/<lang>/<poem>/…` with a manifest), generated once by a script with a free key-less engine (e.g. `edge-tts`) or a free-tier cloud voice (e.g. Azure). Record the decision and reasons; implement only if warranted.
 Done when: a short decision note is committed. If clips are warranted, a follow-up task is added; this one stays decision-only.
 
-Status: in-progress
+Status: done
 Branch: task/T45-audio-decision
-PR: —
+PR: #38
 
 ## Lane E · Screens & integration
 
