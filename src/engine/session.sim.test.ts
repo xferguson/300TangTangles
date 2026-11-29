@@ -33,7 +33,7 @@ function simulate(start: EngineState, learner: Learner, maxSteps = 600): Run {
   return { state, exercises, ended: false };
 }
 
-const rank = (s: EngineState) => computeRank(s.poem, s.lexicon, s.progress);
+const rank = (s: EngineState) => computeRank(s.poem, s.lexicon, s.progress, s.settings);
 const kinds = (r: Run) => new Set(r.exercises.map((e) => e.kind));
 
 describe('speaking practice off', () => {

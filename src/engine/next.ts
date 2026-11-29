@@ -6,6 +6,7 @@
  * checks → line recitation. When every line is mastered: one Tangle row per uncleared line, then the
  * whole-poem recitation. After 狀元 the poem returns only when a long-term review is due.
  * A line unlocks when the previous line has passed the builder.
+ * With speaking practice off, no recitation (line, whole poem or review) is ever offered.
  */
 import type { PoemUnit } from '../core/poem';
 import {
@@ -50,6 +51,7 @@ export const nextExercise: NextExercise = (state) => {
   const seq = state.history.length;
   const ctx: BuildCtx = { poem, settings: state.settings, lexicon: lex, seed: state.seed, seq };
   const m = (i: number) => progress.lines[i] ?? emptyLineMastery();
+  const speech = state.settings.speechPractice;
 
   const last = state.history.at(-1);
   const lastParsed = last ? parseExerciseId(last.exerciseId) : null;
@@ -84,7 +86,7 @@ export const nextExercise: NextExercise = (state) => {
     }
     if (needsBuilder) return { kind: 'builder' };
     if (needsMeaning) return { kind: 'meaning' };
-    if (mastery.recitation < PASS) return { kind: 'recite' };
+    if (speech && mastery.recitation < PASS) return { kind: 'recite' };
     return null;
   };
 
@@ -106,12 +108,16 @@ export const nextExercise: NextExercise = (state) => {
     return buildLineTask(ctx, chosen.line, chosen.task, m(chosen.line).scaffoldStep, state);
   }
 
-  const allMastered = poem.lines.every((_, i) => isLineMastered(poem, lex, m(i), i));
+  const allMastered = poem.lines.every((_, i) =>
+    isLineMastered(poem, lex, m(i), i, state.settings),
+  );
   if (!allMastered) return null; // only reachable if a line is locked behind an unmastered one
 
   const cleared = poem.lines.flatMap((_, i) => (m(i).tangleCleared ? [i] : []));
   const nextRow = poem.lines.findIndex((_, i) => !m(i).tangleCleared);
   if (nextRow >= 0) return buildTangleRow(ctx, nextRow, cleared);
+
+  if (!speech) return null; // 狀元 and its reviews are spoken recitations
 
   if (!progress.seals.includes('zhuangyuan')) return buildPoemRecite(ctx);
   // 狀元 reached: the poem comes back only when its long-term review is due.

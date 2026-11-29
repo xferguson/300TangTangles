@@ -96,6 +96,7 @@ Each step is a short tap exercise. A mistake drops one step, and the SRS grade c
 - `src/speech/` wraps the Web Speech API (`zh-TW` / `zh-CN`, `zh-HK`).
 - Grading aligns the transcript to the target with Levenshtein distance and **compares by reading**, so homophone transcriptions still pass.
 - Hokkien, or browsers without the API, fall back to record → play back next to the reference → self-grade.
+- A **Speaking practice** setting (on by default) can turn spoken recitation off. When it's off, line recitation isn't part of mastery and no recitation is offered, so a poem stops at 探花 until the setting is turned back on (T70).
 
 ## 10. Visual design: "Tang"
 - Light theme: warm 宣紙 paper with subtle fiber texture. Dark theme: ink-black lacquer with gold.

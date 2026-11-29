@@ -8,6 +8,8 @@
  * - meaning: +1/3 per correct meaning check, -1/3 per wrong one (1 = three net correct, so every prompt type);
  * - recitation: 1 once the line was recited correctly.
  * A line is *mastered* only when all four are full: it can be produced and its meaning stated.
+ * With speaking practice off (`Settings.speechPractice`), recitation is not required, and 狀元 (which
+ * needs the spoken whole-poem recitation) cannot be reached, so the rank stops at 探花.
  */
 import type { Poem, PoemUnit } from '../core/poem';
 import {
@@ -24,6 +26,12 @@ import {
 export const READY_LEVEL = 2;
 /** Minimum value of production / meaning / recitation for a pass. */
 export const PASS = 1;
+
+/** The part of `Settings` that changes what mastery requires. `Settings` itself fits this. */
+export interface MasteryOptions {
+  /** Spoken recitation is part of mastery (default `true`). */
+  speechPractice?: boolean;
+}
 
 const LEVEL_SCORE = { 1: 0.25, 2: 0.5, 3: 0.75, 4: 0.9 } as const;
 
@@ -66,12 +74,18 @@ export function isLineReady(poem: Poem, lex: Lexicon, line: number): boolean {
   return lineUnits(poem, line).every((u) => isUnitReady(lex, u.id));
 }
 
-export function isLineMastered(poem: Poem, lex: Lexicon, m: LineMastery, line: number): boolean {
+export function isLineMastered(
+  poem: Poem,
+  lex: Lexicon,
+  m: LineMastery,
+  line: number,
+  opts: MasteryOptions = {},
+): boolean {
   return (
     isLineReady(poem, lex, line) &&
     m.production >= PASS &&
     m.meaning >= PASS &&
-    m.recitation >= PASS
+    (opts.speechPractice === false || m.recitation >= PASS)
   );
 }
 
@@ -95,14 +109,19 @@ export function refreshRecognition(poem: Poem, lex: Lexicon, progress: PoemProgr
 }
 
 /** Current rank, from live mastery (so it drops when a unit or line is forgotten). */
-export function computeRank(poem: Poem, lex: Lexicon, progress: PoemProgress): Rank {
+export function computeRank(
+  poem: Poem,
+  lex: Lexicon,
+  progress: PoemProgress,
+  opts: MasteryOptions = {},
+): Rank {
   const idx = poem.lines.map((_, i) => i);
   const m = (i: number) => progress.lines[i] ?? emptyLineMastery();
   const all = (f: (i: number) => boolean) => idx.every(f);
 
   if (!all((i) => isLineReady(poem, lex, i))) return 'tongsheng';
   if (!all((i) => m(i).production >= PASS)) return 'xiucai';
-  if (!all((i) => isLineMastered(poem, lex, m(i), i))) return 'juren';
+  if (!all((i) => isLineMastered(poem, lex, m(i), i, opts))) return 'juren';
   if (!all((i) => m(i).tangleCleared)) return 'jinshi';
   if (!progress.seals.includes('zhuangyuan')) return 'tanhua';
   return 'zhuangyuan';
