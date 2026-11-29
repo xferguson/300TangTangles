@@ -458,3 +458,25 @@ Done when: a test covers the manifest icons (192, 512, maskable) and the app ins
 Status: done
 Branch: task/T67-android-install
 PR: #36
+
+### T69 · Contract: speaking-practice setting
+Lane: E · Approval: none · Size: S
+Depends on: T57
+Unblocks: T70
+Goal: add `speechPractice: boolean` (default `true`) to `settingsSchema` / `DEFAULT_SETTINGS` in `src/core/types.ts`. Older stored settings and backups without the field still load (it defaults to on). Affects T34 (engine), T56 (Recite), T57 (Settings).
+Done when: the settings contract tests cover the new default and a value that isn't a boolean being rejected.
+
+Status: in-progress
+Branch: ccr-346226e3-wkonm2
+PR: —
+
+### T70 · Turn off speaking practice
+Lane: E · Approval: none · Size: S
+Depends on: T69, T34, T57
+Unblocks: —
+Goal: a Settings toggle "Speaking practice 誦" (on / off). When off, the engine never asks for a spoken recitation: line recitation is no longer part of line mastery, so lines go straight on to the Tangle, and the whole-poem recitation (and its long-term review) is not offered. 狀元 still needs a recitation, so a poem stops at 探花 until the setting is turned back on. Turning it back on brings the recitations back, and nothing already earned is lost.
+Done when: engine tests show that with the setting off no `recite` exercise is produced, lines are mastered without recitation, and the rank stops at 探花. A Settings test covers the toggle persisting.
+
+Status: todo
+Branch: —
+PR: —
