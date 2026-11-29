@@ -466,9 +466,9 @@ Unblocks: T70
 Goal: add `speechPractice: boolean` (default `true`) to `settingsSchema` / `DEFAULT_SETTINGS` in `src/core/types.ts`. Older stored settings and backups without the field still load (it defaults to on). Affects T34 (engine), T56 (Recite), T57 (Settings).
 Done when: the settings contract tests cover the new default and a value that isn't a boolean being rejected.
 
-Status: in-progress
+Status: done
 Branch: ccr-346226e3-wkonm2
-PR: —
+PR: #39
 
 ### T70 · Turn off speaking practice
 Lane: E · Approval: none · Size: S
