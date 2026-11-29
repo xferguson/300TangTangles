@@ -101,6 +101,7 @@ export const DEFAULT_SETTINGS = {
   audioLanguage: 'cmn',
   hokkienLayer: 'lit',
   theme: 'system',
+  speechPractice: true,
 } as const satisfies Settings;
 
 export const settingsSchema = z.strictObject({
@@ -111,6 +112,8 @@ export const settingsSchema = z.strictObject({
   audioLanguage: z.enum(AUDIO_LANGUAGES).default('cmn'),
   hokkienLayer: z.enum(['lit', 'col']).default('lit'),
   theme: z.enum(['system', 'light', 'dark']).default('system'),
+  /** Spoken recitation exercises. Off = the engine never asks the learner to speak (stops at 探花). */
+  speechPractice: z.boolean().default(true),
 });
 export type Settings = z.infer<typeof settingsSchema>;
 
