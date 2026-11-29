@@ -51,6 +51,7 @@ describe('settings', () => {
       audioLanguage: 'cmn',
       hokkienLayer: 'lit',
       theme: 'system',
+      speechPractice: true,
     });
     expect(settingsSchema.safeParse(DEFAULT_SETTINGS).success).toBe(true);
   });
@@ -60,6 +61,9 @@ describe('settings', () => {
       false,
     );
     expect(settingsSchema.safeParse({ ...DEFAULT_SETTINGS, audioLanguage: 'fr' }).success).toBe(
+      false,
+    );
+    expect(settingsSchema.safeParse({ ...DEFAULT_SETTINGS, speechPractice: 'no' }).success).toBe(
       false,
     );
   });
