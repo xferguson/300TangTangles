@@ -85,6 +85,15 @@ describe('line mastery', () => {
     }
     expect(isLineMastered(poem, {}, mastered(), 0)).toBe(false);
   });
+
+  it('does not need recitation when speaking practice is off', () => {
+    const lex = allKnown();
+    const off = { speechPractice: false };
+    expect(isLineMastered(poem, lex, mastered({ recitation: 0 }), 0, off)).toBe(true);
+    expect(isLineMastered(poem, lex, mastered({ meaning: 0.5, recitation: 0 }), 0, off)).toBe(
+      false,
+    );
+  });
 });
 
 describe('rank', () => {
@@ -118,6 +127,13 @@ describe('rank', () => {
     expect(computeRank(poem, lex, progressOf(lines({ tangleCleared: true }), ['zhuangyuan']))).toBe(
       'zhuangyuan',
     );
+  });
+  it('with speaking practice off, skips recitation and stops at 探花', () => {
+    const off = { speechPractice: false };
+    expect(computeRank(poem, lex, progressOf(lines({ recitation: 0 })), off)).toBe('jinshi');
+    expect(
+      computeRank(poem, lex, progressOf(lines({ recitation: 0, tangleCleared: true })), off),
+    ).toBe('tanhua');
   });
   it('drops back when a unit is forgotten (demotion)', () => {
     const p = progressOf(lines({ tangleCleared: true }), ['zhuangyuan']);

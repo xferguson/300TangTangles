@@ -488,6 +488,6 @@ Unblocks: —
 Goal: a Settings toggle "Speaking practice 誦" (on / off). When off, the engine never asks for a spoken recitation: line recitation is no longer part of line mastery, so lines go straight on to the Tangle, and the whole-poem recitation (and its long-term review) is not offered. 狀元 still needs a recitation, so a poem stops at 探花 until the setting is turned back on. Turning it back on brings the recitations back, and nothing already earned is lost.
 Done when: engine tests show that with the setting off no `recite` exercise is produced, lines are mastered without recitation, and the rank stops at 探花. A Settings test covers the toggle persisting.
 
-Status: todo
-Branch: —
-PR: —
+Status: done
+Branch: ccr-346226e3-wkonm2
+PR: #41

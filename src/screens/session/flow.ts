@@ -26,7 +26,7 @@ export function startFlow(engine: EngineState): Flow {
     current: nextExercise(engine),
     sealQueue: [],
     earned: [],
-    rankBefore: computeRank(engine.poem, engine.lexicon, engine.progress),
+    rankBefore: computeRank(engine.poem, engine.lexicon, engine.progress, engine.settings),
     ended: false,
   };
 }
@@ -78,7 +78,7 @@ export interface Summary {
 }
 
 export function summarize(flow: Flow): Summary {
-  const { poem, lexicon, progress, history } = flow.engine;
+  const { poem, lexicon, progress, history, settings } = flow.engine;
   const correct = history.filter((r) => r.correct).length;
   const units = { known: 0, learning: 0, new: 0 };
   for (const u of poem.units) {
@@ -94,7 +94,7 @@ export function summarize(flow: Flow): Summary {
     accuracy: history.length === 0 ? 1 : correct / history.length,
     durationMs: history.reduce((sum, r) => sum + r.durationMs, 0),
     rankBefore: flow.rankBefore,
-    rankAfter: computeRank(poem, lexicon, progress),
+    rankAfter: computeRank(poem, lexicon, progress, settings),
     newSeals: flow.earned,
     units,
   };

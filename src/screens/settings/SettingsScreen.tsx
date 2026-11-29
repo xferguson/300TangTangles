@@ -205,6 +205,17 @@ export function SettingsScreen({ voices, manifest = APP_MANIFEST }: SettingsScre
         note="Poems are recited with literary readings."
       />
       <Choice
+        legend="Speaking practice 誦"
+        name="speechPractice"
+        value={settings.speechPractice ? 'on' : 'off'}
+        onChange={(v) => update({ speechPractice: v === 'on' })}
+        options={[
+          { value: 'on', label: 'Speak aloud', hint: 'recite to the microphone' },
+          { value: 'off', label: 'Skip for now' },
+        ]}
+        note="When skipped, lines go straight on to the Tangle and you're never asked to speak. The final 狀元 seal needs a spoken recitation, so a poem stops at 探花 until you turn this back on. Nothing you've earned is lost."
+      />
+      <Choice
         legend="Theme 主題"
         name="theme"
         value={settings.theme}

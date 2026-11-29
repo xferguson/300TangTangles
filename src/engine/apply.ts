@@ -132,7 +132,7 @@ export function applyResult(state: EngineState, result: ExerciseResult): EngineS
   // 狀元 needs every line mastered and cleared, so a seal alone never lifts the rank above the lines.
   progress = {
     ...progress,
-    seals: sealsFor(computeRank(poem, lexicon, progress), progress.seals),
+    seals: sealsFor(computeRank(poem, lexicon, progress, state.settings), progress.seals),
   };
 
   return { ...state, lexicon, progress, history: [...state.history, result] };

@@ -217,7 +217,7 @@ export function SessionScreen({
   const [flow, setFlow] = useState<Flow>(() =>
     startFlow({ poem, lexicon, progress, settings, now: now(), seed, history: [] }),
   );
-  const rank = computeRank(poem, flow.engine.lexicon, flow.engine.progress);
+  const rank = computeRank(poem, flow.engine.lexicon, flow.engine.progress, settings);
   const finished = isFinished(flow);
 
   function onComplete(result: ExerciseResult) {
